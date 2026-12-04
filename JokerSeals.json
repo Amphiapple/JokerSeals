@@ -1,0 +1,17 @@
+{
+	"id": "jokerseals",
+	"name": "JokerSeals",
+	"author": ["Amphiapple"],
+	"description": "Seals on Jokers",
+	"prefix": "js",
+	"main_file": "main.lua",
+	"priority": 1,
+	"badge_colour": "6666FF",
+	"badge_text_colour": "F0F0F0",
+	"display_name": "JokerSeals",
+	"version": "1.0",
+	"dependencies": ["Steamodded (>=1.0.0~BETA-1814a)", "Lovely (>=0.9.0)"],
+	"conflicts": [],
+	"provides": [],
+	"dump_loc": false
+}
