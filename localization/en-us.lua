@@ -1,13 +1,6 @@
 return {
     descriptions = {
         Other = {
-            js_gold_seal = {
-                name = "Gold Seal",
-                text = {
-                    "Earn {C:money}$#1#{} when this",
-                    "card is triggered",
-                },
-            },
             js_red_seal = {
                 name = "Red Seal",
                 text = {
@@ -24,6 +17,13 @@ return {
                     "{C:inactive}(Must have room)",
                 },
             },
+            js_gold_seal = {
+                name = "Gold Seal",
+                text = {
+                    "Earn {C:money}$#1#{} when this",
+                    "card is triggered",
+                },
+            },
             js_purple_seal = {
                 name = "Purple Seal",
                 text = {
@@ -34,4 +34,12 @@ return {
             },
         },
     },
+    misc = {
+        labels = {
+            js_red_seal = "Red Seal",
+            js_blue_seal = "Blue Seal",
+            js_gold_seal = "Gold Seal",
+            js_purple_seal = "Purple Seal",
+        }
+    }
 }

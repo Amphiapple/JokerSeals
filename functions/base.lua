@@ -264,32 +264,6 @@ SMODS.Consumable:take_ownership('medium', {
 })
 
 --Joker Seals
-
-SMODS.Seal {
-    key = 'Gold',
-    pos = { x = 2, y = 0 },
-    config = { extra = { money = 3 } },
-    badge_colour = G.C.GOLD,
-    loc_vars = function(self, info_queue, card)
-        return { vars = { self.config.extra.money } }
-    end,
-    draw = function(self, card, layer)
-        if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
-            G.shared_seals[card.seal].role.draw_major = card
-            G.shared_seals[card.seal]:draw_shader('dissolve', nil, nil, nil, card.children.center)
-            G.shared_seals[card.seal]:draw_shader('voucher', nil, card.ARGS.send_to_shader, nil, card.children.center)
-        end
-    end,
-    calculate = function(self, card, context)
-        if context.post_trigger and context.cardarea == G.jokers and context.other_card == card then
-            return {
-                dollars = self.config.extra.money,
-                message_card = card,
-            }
-        end
-    end
-}
-
 SMODS.Seal {
     key = 'Red',
     pos = { x = 5, y = 4 },
@@ -297,6 +271,9 @@ SMODS.Seal {
     badge_colour = G.C.RED,
     loc_vars = function(self, info_queue, card)
         return { vars = { self.config.extra.retriggers } }
+    end,
+    in_pool = function(self, card)
+        return false
     end,
     calculate = function(self, card, context)
         if context.retrigger_joker_check and context.other_card == card and not context.blueprint then
@@ -324,6 +301,9 @@ SMODS.Seal {
     key = 'Blue',
     pos = { x = 6, y = 4 },
     badge_colour = G.C.BLUE,
+    in_pool = function(self, card)
+        return false
+    end,
     calculate = function(self, card, context)
         if context.end_of_round and context.cardarea == G.jokers and context.main_eval and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit and not context.blueprint then
             G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
@@ -352,9 +332,40 @@ SMODS.Seal {
 }
 
 SMODS.Seal {
+    key = 'Gold',
+    pos = { x = 2, y = 0 },
+    config = { extra = { money = 3 } },
+    badge_colour = G.C.GOLD,
+    loc_vars = function(self, info_queue, card)
+        return { vars = { self.config.extra.money } }
+    end,
+    in_pool = function(self, card)
+        return false
+    end,
+    draw = function(self, card, layer)
+        if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
+            G.shared_seals[card.seal].role.draw_major = card
+            G.shared_seals[card.seal]:draw_shader('dissolve', nil, nil, nil, card.children.center)
+            G.shared_seals[card.seal]:draw_shader('voucher', nil, card.ARGS.send_to_shader, nil, card.children.center)
+        end
+    end,
+    calculate = function(self, card, context)
+        if context.post_trigger and context.cardarea == G.jokers and context.other_card == card then
+            return {
+                dollars = self.config.extra.money,
+                message_card = card,
+            }
+        end
+    end
+}
+
+SMODS.Seal {
     key = 'Purple',
     pos = { x = 4, y = 4 },
     badge_colour = G.C.PURPLE,
+    in_pool = function(self, card)
+        return false
+    end,
     calculate = function(self, card, context)
         if context.selling_card and context.card.ability.set == 'Joker' and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
             G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
